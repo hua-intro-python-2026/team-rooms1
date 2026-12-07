@@ -1,5 +1,5 @@
 # 1η Συνάρτηση κανόνα (rule)
-def is_valid_check_time (hour):
+def is_valid_hour (hour):
     """Ελέγχει αν η ώρα (σε μορφή 0-23) είναι μεταξύ 08 και 20. """
     if 8<= hour <= 20:
         return True
@@ -9,7 +9,7 @@ def is_valid_check_time (hour):
 def are_all_check_times_valid (hour_list):
     """ελέγχει αν όλες οι ώρες σε μία λίστα είναι μεταξύ 08 και 20."""
     for hour in hour_list:
-        if not is_valid_check_time (hour):
+        if not is_valid_hour (hour):
             return False
     return True
 print(are_all_check_times_valid([12,20,21]))
