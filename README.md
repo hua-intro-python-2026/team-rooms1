@@ -2,13 +2,73 @@
 
 MSc Applied Informatics · Harokopio University of Athens · 2026–27
 
-> **Team:** _[team name]_
-> **Members:** _[name (@github-username)]_, _[name (@github-username)]_ (a third member only in teams of 3)
-> **Theme:** _[e.g. Campus room booking]_
+> **Team:** _[rooms1]_
+> **Members:** _[name (@github-username)]_, _[name (Charikleia-Vatsa ap26015-crypto)]_ (a third member only in teams of 3)
+> **Theme:** _[Campus Room Booking is an application designed for students and university staff to book seminar rooms for meetings, seminars and group activities. Users can check room availability and make hourly reservations without overlapping bookings. The application also calculates the total number of hours each room is used.]_
 
 ## What this application does
 
-_[Two or three sentences, written in week 2 and updated as the project grows. Who uses it? What problem does it solve?]_
+_[Campus Room Booking is an application designed for students and university staff to book seminar rooms for meetings, seminars and group activities. Users can check room availability and make hourly reservations without overlapping bookings. The application also calculates the total number of hours each room is used.]_
+
+## Business Rules
+## Business Rules
+
+### 1. Booking Rules
+
+- Reservations concern seminar rooms within the university campus.
+- Each room has a unique identifier (e.g. A12).
+- Each reservation includes a room, a date, a starting hour and an ending hour.
+- Rooms are available for use between 08:00 and 20:00.
+- Reservations are made in whole-hour intervals.
+- The minimum booking duration is 1 hour.
+- The maximum booking duration is 12 hours.
+- The earliest starting hour is 08:00.
+- The latest starting hour is 19:00.
+- The latest ending hour is 20:00.
+- The ending hour must be strictly greater than the starting hour.
+
+### 2. Room Availability
+
+- A reservation is allowed only if the selected room is available for the entire requested period.
+- Overlapping reservations for the same room on the same date are not allowed.
+- Consecutive reservations are allowed (e.g. 10:00–12:00 and 12:00–14:00).
+- Different rooms can be reserved during the same time period.
+- The same room can be reserved during the same hours on different dates.
+
+### 3. Room Usage Calculation
+
+- Booking duration is calculated in hours.
+- The duration is calculated by subtracting the starting hour from the ending hour.
+- If the ending hour is equal to or earlier than the starting hour, the duration is 0.
+- Total room usage is calculated by adding the duration of all valid reservations for each room.
+
+### 4. Week 2 — Task Allocation
+
+**Xenia — `app/rules.py`**
+
+- Function: `is_valid_hour(hour)`
+- Valid hours: 8 to 20, inclusive.
+- Returns `True` for hours within the permitted range.
+- Returns `False` for hours outside the permitted range.
+- Test file: `tests/test_rules.py`
+
+**Chara — `app/costs.py`**
+
+- Function: `booking_hours(start, end)`
+- Calculates the duration of a reservation in hours.
+- Returns 0 if the ending hour is equal to or earlier than the starting hour.
+- Calculates duration independently of the operating hours validation.
+- Test file: `tests/test_costs.py`
+
+### 5. Week 2 — Implementation Requirements
+
+- Document the function rules in docstrings before implementation.
+- Write at least three tests per function: a normal case, a boundary case and an unusual case.
+- Each team member works on a separate branch.
+- Each team member creates a Pull Request and reviews the other member's Pull Request before merging.
+
+Room availability, overlapping reservations and total room usage will be implemented in later stages of the project.
+
 
 ## How to run it
 
