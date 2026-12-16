@@ -18,6 +18,7 @@ _[Campus Room Booking is an application designed for students and university sta
 - Reservations concern seminar rooms within the university campus.
 - Each room has a unique identifier (e.g. A12).
 - Each reservation includes a room, a date, a starting hour and an ending hour.
+- Reservations are allowed only from Monday to Saturday(rooms are closed on Sunday).
 - Rooms are available for use between 08:00 and 20:00.
 - Reservations are made in whole-hour intervals.
 - The minimum booking duration is 1 hour.
