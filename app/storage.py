@@ -14,3 +14,9 @@ def save_records(records, path):
             writer.writerow(record)
 
     return len(records)
+
+
+
+def load_records(path):
+    """Return the records in the CSV file at path; skip rows whose numbers cannot be converted."""
+    ...
